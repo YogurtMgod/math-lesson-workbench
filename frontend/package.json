@@ -1,0 +1,14 @@
+{
+  "name": "local-math-lesson-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local Chinese math lesson preparation with LaTeX and TikZ",
+  "dependencies": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "katex": "0.18.7",
+    "lucide-react": "1.46.0"
+  },
+  "devDependencies": { "vite": "8.3.0" }
+}

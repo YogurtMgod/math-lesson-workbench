@@ -1,0 +1,4 @@
+.reading-memory-control { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; margin: 16px 0 5px; font-size: calc(11px * var(--ui-font-scale, 1)); }
+.reading-memory-control label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+.reading-memory-control input { accent-color: var(--green); }
+.reading-memory-control span { color: var(--muted); }

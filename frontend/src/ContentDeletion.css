@@ -1,0 +1,14 @@
+.content-selection-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; padding: 12px 20px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.content-selection-bar label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+.content-selection-bar small { flex-basis: 100%; color: var(--muted); line-height: 1.6; }
+.content-selection-bar input, .content-delete-selection { width: 18px; height: 18px; accent-color: var(--green); flex-shrink: 0; cursor: pointer; }
+.content-item.marked-for-deletion { box-shadow: inset 3px 0 #a34437; }
+.content-delete-body { padding: 12px 24px; line-height: 1.8; }
+.content-delete-body ul { margin: 16px 0; padding: 12px 20px; max-height: 240px; overflow: auto; background: var(--soft); border-radius: 8px; }
+.content-delete-body li { margin: 6px 0; overflow-wrap: anywhere; }
+.content-delete-body li span { display: block; font-size: 12px; color: var(--muted); }
+.content-delete-error { color: #a34437; }
+@media (max-width: 700px) {
+  .content-selection-bar, .content-delete-body { padding: 10px 12px; }
+  .content-item .item-top { flex-wrap: wrap; gap: 8px; }
+}

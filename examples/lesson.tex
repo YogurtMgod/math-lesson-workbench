@@ -1,0 +1,102 @@
+% !TEX program = xelatex
+\documentclass[letterpaper]{ctexart}
+\usepackage{geometry,fancyhdr,amsmath,amsfonts,amsthm,amssymb,bm,mathrsfs,lastpage}
+\usepackage{caption,float,enumitem,array,longtable,multirow,makecell,tikz,pgfplots}
+\xeCJKDeclareCharClass{CJK}{"2460 -> "2473}
+\usetikzlibrary{calc,angles,quotes,arrows.meta,intersections,patterns,positioning,3d,decorations.pathreplacing,shapes.geometric}
+\pgfplotsset{compat=1.18}
+\geometry{left=2.5cm,right=2.5cm,top=2cm,bottom=1.8cm}
+\pagestyle{fancy}\fancyhf{}
+\lhead{作者：数学备课工作台}\rhead{学无定法，贵在坚持}
+\cfoot{第 $\thepage$ 页（共 $\pageref{LastPage}$ 页）}
+\setlength{\headheight}{13pt}
+\renewcommand{\arraystretch}{1.5}\setlength{\tabcolsep}{2mm}
+\linespread{1.65}\selectfont
+\setlist[enumerate]{leftmargin=*,itemsep=0.35em,topsep=0.25em}
+\newcommand{\blank}{\underline{\hspace{3cm}}}
+\newcommand{\choiceblank}{\((\qquad)\)}
+\newcommand{\qitem}[1]{\par\medskip\noindent\textbf{$#1$.}\ }
+% Scanned geometry questions sometimes use this arc notation command.
+\providecommand{\wideparen}[1]{\overset{\frown}{#1}}
+% Options use the example's paragraph columns, with a shared column start.
+% Measure actual typeset widths too: a crowded row falls back to fewer columns.
+\newsavebox{\beikechoicebox}
+\newcommand{\beikecheckwidth}[2]{\sbox{\beikechoicebox}{#2}\ifdim\wd\beikechoicebox>#1\relax\def\beikefits{0}\fi}
+\newcommand{\beikecheckfour}[5]{\def\beikefits{1}\beikecheckwidth{#1}{$\mathrm{A}.$~#2}\beikecheckwidth{#1}{$\mathrm{B}.$~#3}\beikecheckwidth{#1}{$\mathrm{C}.$~#4}\beikecheckwidth{#1}{$\mathrm{D}.$~#5}}
+\newcommand{\beikeoptionline}[2]{\par\noindent\hangindent=2em\hangafter=1 $\mathrm{#1}.$~#2\par}
+\newcommand{\beikechoices}[5]{\par\begingroup\def\beikecols{#1}%
+  \ifnum\beikecols=4\relax
+    \beikecheckfour{0.22\linewidth}{#2}{#3}{#4}{#5}%
+    \ifnum\beikefits=0\relax\def\beikecols{2}\fi
+  \fi
+  \ifnum\beikecols=2\relax
+    \beikecheckfour{0.45\linewidth}{#2}{#3}{#4}{#5}%
+    \ifnum\beikefits=0\relax\def\beikecols{1}\fi
+  \fi
+  \ifnum\beikecols=4\relax
+    \noindent\begin{tabular}{@{}*{3}{>{\raggedright\arraybackslash}p{0.22\linewidth}@{\hspace{0.04\linewidth}}}>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+    $\mathrm{A}.$~#2 & $\mathrm{B}.$~#3 & $\mathrm{C}.$~#4 & $\mathrm{D}.$~#5
+    \end{tabular}\par
+  \else\ifnum\beikecols=2\relax
+    \noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.45\linewidth}@{\hspace{0.10\linewidth}}>{\raggedright\arraybackslash}p{0.45\linewidth}@{}}
+    $\mathrm{A}.$~#2 & $\mathrm{B}.$~#3 \\
+    $\mathrm{C}.$~#4 & $\mathrm{D}.$~#5
+    \end{tabular}\par
+  \else
+    \beikeoptionline{A}{#2}\beikeoptionline{B}{#3}\beikeoptionline{C}{#4}\beikeoptionline{D}{#5}%
+  \fi\fi\endgroup}
+\newcommand{\choiceoptions}[4]{\beikechoices{2}{#1}{#2}{#3}{#4}}
+\newcommand{\twoc}[4]{\beikechoices{2}{$#1$}{$#2$}{$#3$}{$#4$}}
+\newcommand{\fourc}[4]{\beikechoices{4}{$#1$}{$#2$}{$#3$}{$#4$}}
+% Figure choices carry their own A/B/C/D caption directly below each drawing.
+\newsavebox{\beikefigurebox}
+\newcommand{\beikefigurecell}[2]{\begin{minipage}[t]{\linewidth}\centering\linespread{1}\selectfont
+  \sbox{\beikefigurebox}{#2}%
+  \ifdim\wd\beikefigurebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\beikefigurebox}}\else\usebox{\beikefigurebox}\fi
+  \par\smallskip $\mathrm{#1}.$\par\end{minipage}}
+\newcommand{\beikefigurechoices}[5]{\par\smallskip\begingroup\def\beikecols{#1}%
+  \ifnum\beikecols=4\relax
+    \beikecheckfour{0.22\linewidth}{#2}{#3}{#4}{#5}%
+    \ifnum\beikefits=0\relax\def\beikecols{2}\fi
+  \fi
+  \ifnum\beikecols=2\relax
+    \beikecheckfour{0.45\linewidth}{#2}{#3}{#4}{#5}%
+    \ifnum\beikefits=0\relax\def\beikecols{1}\fi
+  \fi
+  \ifnum\beikecols=4\relax
+    \noindent\begin{tabular}{@{}*{3}{p{0.22\linewidth}@{\hspace{0.04\linewidth}}}p{0.22\linewidth}@{}}
+    \beikefigurecell{A}{#2}&\beikefigurecell{B}{#3}&\beikefigurecell{C}{#4}&\beikefigurecell{D}{#5}\end{tabular}
+  \else\ifnum\beikecols=2\relax
+    \noindent\begin{tabular}{@{}p{0.45\linewidth}@{\hspace{0.10\linewidth}}p{0.45\linewidth}@{}}
+    \beikefigurecell{A}{#2}&\beikefigurecell{B}{#3}\\[1em]
+    \beikefigurecell{C}{#4}&\beikefigurecell{D}{#5}\end{tabular}
+  \else
+    \beikefigurecell{A}{#2}\par\medskip\beikefigurecell{B}{#3}\par\medskip
+    \beikefigurecell{C}{#4}\par\medskip\beikefigurecell{D}{#5}
+  \fi\fi\par\endgroup}
+\begin{document}
+
+
+\begin{center}{\Large\bfseries 平均数练习}\end{center}
+
+\section*{知识总结}
+
+% source-id: 4c8d6e0665204632beae766d8282d3e4; review: 待校对
+
+\subsection*{$\mathbf{1}$ 算术平均数}
+
+两个数 $a,b$ 的算术平均数为 $\frac{a+b}{2}$。
+
+\section*{练习}
+
+% source-id: a538af536a6d4055b865f14aa00973a9; review: 待校对
+
+\par\noindent\begin{minipage}{\linewidth}
+
+\qitem{1} 两组数据为 $(2,4)$ 和 $(1,5)$。分别求出两组的平均数。
+
+\end{minipage}\par
+
+\vspace{3cm}
+
+\end{document}

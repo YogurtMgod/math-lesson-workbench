@@ -1,0 +1,8 @@
+[
+  {"text":"结果为\\blank，另一个是\\blank{}。", "expected":"结果为\\underline{\\hspace{3cm}}，另一个是\\underline{\\hspace{3cm}}。"},
+  {"text":"$x=\\underline{\\qquad}$，$y=\\underline{\\quad\\quad}$。", "expected":"$x=\\underline{\\hspace{3cm}}$，$y=\\underline{\\hspace{3cm}}$。"},
+  {"text":"\\underline{\\hspace{1.5cm}}，\\underline{ \\hspace*{20mm} }，\\underline{\\hspace{3cm}}", "expected":"\\underline{\\hspace{3cm}}，\\underline{\\hspace{3cm}}，\\underline{\\hspace{3cm}}"},
+  {"text":"答案____，＿＿＿，\\underline{   }。", "expected":"答案\\underline{\\hspace{3cm}}，\\underline{\\hspace{3cm}}，\\underline{\\hspace{3cm}}。"},
+  {"text":"$\\underline{x_1+x_2}$，\\underline{关键词}，\\choiceblank，\\hspace{1cm}，\\blanket", "expected":"$\\underline{x_1+x_2}$，\\underline{关键词}，\\choiceblank，\\hspace{1cm}，\\blanket"},
+  {"text":"% \\blank comment\n\\begin{tikzpicture}\\node {\\underline{\\hspace{1cm}}};\\end{tikzpicture}\n\\blank", "expected":"% \\blank comment\n\\begin{tikzpicture}\\node {\\underline{\\hspace{1cm}}};\\end{tikzpicture}\n\\underline{\\hspace{3cm}}"}
+]

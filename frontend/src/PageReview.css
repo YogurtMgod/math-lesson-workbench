@@ -1,0 +1,30 @@
+.page-review-loading,.page-review-intro{padding:14px 22px;font-size:13px;line-height:1.7;flex-shrink:0}
+.page-review-intro{border-bottom:1px solid var(--line);max-height:155px;overflow:auto}
+.page-review-intro details{margin-top:7px;color:#865135}.page-review-intro small{display:block;color:var(--muted);margin-top:5px}
+.page-review-workspace{display:grid;grid-template-columns:minmax(220px,.9fr) minmax(320px,1.1fr);min-height:220px;overflow:hidden;flex:1}
+.page-review-source{overflow:auto;border-right:1px solid var(--line);padding:10px;min-width:0;background:var(--soft)}
+.page-review-source-bar{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:10px;font-size:12px}
+.page-review-source-bar input{width:65px;padding:5px}.page-review-source img{display:block;width:100%;height:auto}.page-review-source small{display:block;padding:8px 0;color:var(--muted);line-height:1.6}
+.page-review-editor{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+.page-review-tabs{flex-shrink:0;padding:0 12px;overflow-x:auto}.page-review-tabs button{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.page-review-chat{display:flex;flex-direction:column;min-height:0;flex:1;overflow:auto}
+.page-review-log{flex:1;min-height:120px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+.page-review-help{font-size:12px;color:var(--muted);line-height:1.8;padding:8px 0}.page-review-help strong{color:var(--green)}
+.page-review-message{border:1px solid var(--line);padding:10px;border-radius:8px;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.page-review-message.user{background:var(--soft);margin-left:20px}.page-review-message p{white-space:pre-wrap}.page-review-message strong{color:var(--green);font-size:11px}
+.page-review-proposal{padding:12px 14px;border-top:1px solid var(--line);background:var(--soft);font-size:12px;line-height:1.8;max-height:230px;overflow:auto;flex-shrink:0}
+.page-review-proposal article{padding:8px 0;border-bottom:1px solid var(--line)}.page-review-proposal .button{margin-top:8px}
+.page-review-composer{padding:12px 14px;border-top:1px solid var(--line);flex-shrink:0}.page-review-composer>label{font-size:12px;display:block;margin-bottom:7px}
+.page-review-composer textarea{width:100%;min-height:70px;max-height:130px;resize:vertical}.page-review-composer>div{display:flex;gap:12px;align-items:center;margin-top:8px}.page-review-composer small{flex:1;font-size:10px;line-height:1.7;color:var(--muted)}
+.page-review-items,.page-review-preview{overflow:auto;padding:14px;flex:1;min-height:0}.page-review-preview img{width:100%}
+.page-review-empty{padding:20px 0;color:var(--muted);font-size:13px}
+.page-review-item{padding:12px;border:1px solid var(--line);border-radius:9px;margin-bottom:14px;min-width:0}
+.page-review-item-heading{display:flex;justify-content:space-between;gap:12px;font-size:13px}.page-review-item-heading button{font-size:11px}
+.page-review-item>label{display:block;font-size:12px;margin:10px 0}.page-review-item input:not([type=checkbox]),.page-review-item textarea{display:block;width:100%;margin-top:5px}
+.page-review-item textarea{min-height:115px;resize:vertical;font-size:13px;line-height:1.7}.page-review-item textarea.page-review-notes{min-height:48px}
+.page-review-item-options{display:flex;align-items:center;flex-wrap:wrap;gap:16px;font-size:12px;margin:10px 0}.page-review-item-options select{margin-left:8px}
+.page-review-reading{padding:8px;background:var(--soft);font-size:13px;overflow:auto}.page-review-item details{font-size:12px;line-height:1.8}
+.page-review-footer{padding:12px 22px;border-top:1px solid var(--line);flex-shrink:0;font-size:12px;line-height:1.7}.page-review-footer>p{margin-bottom:7px;overflow-wrap:anywhere}
+.page-review-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.page-review-actions .primary{margin-left:auto}.page-review-error{color:#a3442e}
+.page-review-empty-reason{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}.page-review-empty-reason input{flex:1;min-width:150px}
+@media(max-width:760px){.page-review-workspace{display:block;overflow:auto;flex:1}.page-review-source{border-right:0;border-bottom:1px solid var(--line);max-height:240px}.page-review-editor{min-height:440px;overflow:visible}.page-review-log{max-height:270px;min-height:150px}.page-review-items{overflow:visible}.page-review-intro{padding:10px 14px;max-height:125px}.page-review-footer{padding:10px 14px}.page-review-actions .button{flex:1;padding:8px;font-size:12px}.page-review-actions .primary{margin-left:0}.page-review-proposal{max-height:200px}}

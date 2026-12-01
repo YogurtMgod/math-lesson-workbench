@@ -1,0 +1,17 @@
+.job-selection-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px 0; font-size: 13px; }
+.job-selection-bar label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+.job-selection-bar small { flex-basis: 100%; color: var(--muted); line-height: 1.6; }
+.job-selection-bar input, .job-selection { width: 18px; height: 18px; accent-color: var(--green); flex-shrink: 0; cursor: pointer; }
+.job-selection { margin: 12px 0 0; }
+.job-delete-body { padding: 12px 24px; line-height: 1.8; }
+.job-delete-body ul { margin: 16px 0; padding: 12px 20px; max-height: 220px; overflow: auto; background: var(--soft); border-radius: 8px; }
+.job-delete-body li { margin: 6px 0; overflow-wrap: anywhere; }
+.job-delete-body li span { display: block; font-size: 12px; color: var(--muted); }
+.job-delete-error { color: #a34437; margin-top: 12px; }
+@media (max-width: 700px) {
+  .job-list .job { flex-wrap: wrap; }
+  .job-list .job-main { flex-basis: calc(100% - 30px); }
+  .job-list .job-actions { width: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .job-list .job-review-control { margin-right: auto; }
+  .job-delete-body { padding: 10px 16px; }
+}

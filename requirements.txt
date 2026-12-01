@@ -1,0 +1,2 @@
+# Install into the F: application runtime, never global Python.
+PyMuPDF==1.28.2

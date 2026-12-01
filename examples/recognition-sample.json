@@ -1,0 +1,16 @@
+{
+  "input": "example-source.pdf",
+  "page": 2,
+  "provider": "Codex CLI (default model, ChatGPT login)",
+  "result": {
+    "source_page": 2,
+    "latex": "两组数据为 $（2，4）$ 和 $（1，5）$。分别求出两组的平均数。",
+    "title": "求两组数据的平均数",
+    "source_title": "原创平均数样例"
+  },
+  "deferred_pages": 0,
+  "export": "recognized-lesson.pdf",
+  "before_review": "recognized-before-review.pdf",
+  "reviewed_latex": "两组数据为 $(2,4)$ 和 $(1,5)$。分别求出两组的平均数。",
+  "review": "对照原页，经工作台校对入口将两个数对的数学全角标点改为半角，导出后核对两个数对。"
+}
