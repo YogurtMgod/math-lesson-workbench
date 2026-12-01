@@ -2,9 +2,24 @@
 
 给需要从多份资料中选题的数学教师使用。在同一界面导入书页、核对公式与图形、调整题目顺序，最后导出可继续编辑的 LaTeX 和可打印的 PDF。
 
-[原创输入 PDF](examples/example-source.pdf) · [导出教案](examples/lesson.pdf) · [LaTeX 源码](examples/lesson.tex) · [条目来源](examples/source-map.json)
+## 课堂示例 · 圆的方程
 
-![从原创样例实际导出的教案首页](examples/lesson-preview.png)
+巡检车两次横穿信号覆盖区，记录了四个边界点。学生先由两条弦还原圆心和半径，再算接收时长，并为新路线选取合适的高度。课堂数据、问题和 TikZ 路线图均为本次示例编写。
+
+[原创观测卡](examples/circle-observations.pdf) · [一页教案 PDF](examples/lesson.pdf) · [可编辑 LaTeX](examples/lesson.tex)
+
+![圆的方程课堂活动，含两条路线、四个观测点和三道练习](examples/lesson-preview.png)
+
+在独立书库导入观测卡，经工作台手动录入一个知识点和三道练习，校对后通过导出接口生成教案。公开版补上整理者署名后用 XeLaTeX 重新编译。四个条目的来源均为观测卡第 1 页。
+
+<details>
+<summary>展开教师核对要点</summary>
+
+1. 弦的中点分别是 `(2, 4)` 和 `(2, -3)`。两条水平弦共用垂直平分线 `x = 2`。设圆心为 `(2, b)`，由 A、D 到圆心等距可得 `16 + (4 − b)² = 9 + (−3 − b)²`。化简得 `b = 1`，再代回得半径为 5。边界方程为 `(x − 2)² + (y − 1)² = 25`。
+2. 北线横坐标从 −2 到 6 有信号。车从 −5 出发，速度为每秒 2 米，进入时刻为 1.5 秒，离开时刻为 5.5 秒，连续接收 4 秒。从横坐标 7 到 10 的实际路段已完全越过出口。
+3. 在 `y = h` 上，若能截到圆盘，截得的弦长为 `2√(25 − (h − 1)²)`。至少 3 秒对应弦长至少 6 米，因此 `(h − 1)² ≤ 16`，即 `−3 ≤ h ≤ 5`。路线横坐标范围覆盖整条弦，两端取等时均恰好收到 3 秒信号。
+
+</details>
 
 ## 教师如何使用
 
@@ -35,11 +50,11 @@ node frontend/node_modules/vite/bin/vite.js build --config frontend/vite.config.
 python -B -m beike.server
 ```
 
-## 两种演示
+## 平均数样例 · 识别与导出回归
 
 **真实模型识别。** 在现有订阅登录下，Codex CLI 处理原创 PDF 的第 2 页，写入一条习题和正确的来源页，待核对队列为零。首次导出时，数学模式中的全角括号和逗号未被 PDF 正确提取。对照原页，通过工作台的校对入口改为半角标点并重新导出，已从 PDF 正文核对两个数对 (2,4)、(1,5)。这次沿用 CLI 默认模型，未指定固定模型 ID。[识别记录](examples/recognition-sample.json) · [校对前 PDF](examples/recognized-before-review.pdf) · [校对后 PDF](examples/recognized-lesson.pdf)
 
-**离线导出回归。** 以下命令在指定目录新建独立书库，生成带书签的两页 PDF，以人工编写的结构化标注演示识别之后的流程。重复导入仍保留两条，空选题得到 HTTP 400，选中两条后生成一页 PDF，并核对书名及第 1、2 页来源。脚本另行计算两组均值均为 3。公式含义、几何推理及模型对新题的转写正确性仍需教师核对。
+**离线导出回归。** 以下命令在指定目录新建独立书库，生成带书签的两页 PDF，以人工编写的结构化标注演示识别之后的流程。重复导入仍保留两条，空选题得到 HTTP 400，选中两条后生成一页 PDF，并核对书名及第 1、2 页来源。脚本另行计算两组均值均为 3。公式含义、几何推理及模型对新题的转写正确性仍需教师核对。[平均数输入 PDF](examples/example-source.pdf) · [平均数条目来源](examples/source-map.json)
 
 ```powershell
 python -B examples/reproduce_export.py --work-dir "F:\Codex working places\beike-demo"

@@ -7,7 +7,7 @@
 \pgfplotsset{compat=1.18}
 \geometry{left=2.5cm,right=2.5cm,top=2cm,bottom=1.8cm}
 \pagestyle{fancy}\fancyhf{}
-\lhead{作者：数学备课工作台}\rhead{学无定法，贵在坚持}
+\lhead{讲义整理：YogurtMgod}\rhead{学无定法，贵在坚持}
 \cfoot{第 $\thepage$ 页（共 $\pageref{LastPage}$ 页）}
 \setlength{\headheight}{13pt}
 \renewcommand{\arraystretch}{1.5}\setlength{\tabcolsep}{2mm}
@@ -74,29 +74,66 @@
     \beikefigurecell{A}{#2}\par\medskip\beikefigurecell{B}{#3}\par\medskip
     \beikefigurecell{C}{#4}\par\medskip\beikefigurecell{D}{#5}
   \fi\fi\par\endgroup}
+\AtBeginDvi{\special{pdf:docinfo << /Author (YogurtMgod) >>}}
 \begin{document}
 
 
-\begin{center}{\Large\bfseries 平均数练习}\end{center}
+\begin{center}{\Large\bfseries 圆的方程：巡检车的信号记录}\end{center}
 
 \section*{知识总结}
 
-% source-id: 4c8d6e0665204632beae766d8282d3e4; review: 待校对
+% 原创观测卡第 1 页，已校对。
 
-\subsection*{$\mathbf{1}$ 算术平均数}
+\subsection*{$\mathbf{1}$ 从两条行车记录出发}
 
-两个数 $a,b$ 的算术平均数为 $\frac{a+b}{2}$。
+巡检车沿两条水平路线从西向东行驶。信号覆盖区是一个包含边界的圆盘，坐标单位为米。把车第一次和最后一次收到信号的位置记下来，得到两条弦的端点。
+
+\begin{center}\begin{tabular}{ccc}
+路线 & 首次收到信号 & 最后收到信号 \\\hline
+北线 & $A(-2,4)$ & $B(6,4)$\\
+南线 & $D(-1,-3)$ & $E(5,-3)$
+\end{tabular}\end{center}
+同一条弦的两个端点到圆心等距。可以先利用弦的垂直平分线缩小圆心的范围，再代入圆的标准方程。
+
+\begin{center}
+\begin{tikzpicture}[x=.70cm,y=.43cm,>=Stealth]
+\draw[gray!28,very thin] (-3.5,-4.1) grid[xstep=1,ystep=1] (7.5,5.2);
+\draw[->] (-3.7,0)--(7.8,0) node[right] {$x$};
+\draw[->] (0,-4.4)--(0,5.7) node[above] {$y$};
+\draw[thick,->] (-3.4,4)--(7.3,4) node[right] {北线};
+\draw[thick,dashed,->] (-3.4,-3)--(7.3,-3) node[right] {南线};
+\fill (-2,4) circle[radius=2pt] node[above] {$A$};
+\fill (6,4) circle[radius=2pt] node[above] {$B$};
+\fill (-1,-3) circle[radius=2pt] node[below] {$D$};
+\fill (5,-3) circle[radius=2pt] node[below] {$E$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
 
 \section*{练习}
 
-% source-id: a538af536a6d4055b865f14aa00973a9; review: 待校对
+% 原创观测卡第 1 页，已校对。
 
 \par\noindent\begin{minipage}{\linewidth}
 
-\qitem{1} 两组数据为 $(2,4)$ 和 $(1,5)$。分别求出两组的平均数。
+\qitem{1} 求两条弦各自的中点。设圆心为 $(a,b)$，解释为什么两条弦的中点只能确定 $a$。再用 $A,D$ 到圆心的距离相等求出 $b$，写出覆盖区边界的方程。
 
 \end{minipage}\par
 
-\vspace{3cm}
+% 原创观测卡第 1 页，已校对。
+
+\par\noindent\begin{minipage}{\linewidth}
+
+\qitem{2} 巡检车在北线上从 $(-5,4)$ 出发，以 $2$ 米/秒匀速向东驶到 $(10,4)$。以出发时刻为 $0$ 秒，求进入、离开覆盖区的时刻及连续接收时长。如果只从 $(7,4)$ 行驶到 $(10,4)$，这一段还能收到信号吗？说明理由。
+
+\end{minipage}\par
+
+% 原创观测卡第 1 页，已校对。
+
+\par\noindent\begin{minipage}{\linewidth}
+
+\qitem{3} 保持相同车速，在水平路线 $y=h$ 上从横坐标 $-5$ 驶到 $10$。要使连续接收时间至少为 $3$ 秒，$h$ 可以取哪些值？把时间要求换成弦长要求，说明端点能否取到。
+
+\end{minipage}\par
 
 \end{document}
