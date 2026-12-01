@@ -1,0 +1,13 @@
+工作台数据/
+教案示例库/
+习题书籍/
+知识点书籍/
+node_modules/
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.log
